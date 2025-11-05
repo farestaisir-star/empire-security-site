@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Empire Security & Services — Sicherheit, auf die Sie bauen können</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0c0d;
+      --card:#0f1112;
+      --muted:#9aa3ad;
+      --accent:#1690ff; /* blau passend zu Logo */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1100px;
+      --ff: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #060607 0%, #0b0c0d 100%);
+      color:#e6eef6;
+      font-family:var(--ff);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    /* Container */
+    .wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* Header / Nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(10,10,11,0.45), rgba(10,10,11,0.25));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 6px 18px rgba(2,6,8,0.6);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      justify-content:space-between;
+      padding:12px 18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand img{
+      width:56px;
+      height:56px;
+      object-fit:contain;
+      border-radius:10px;
+      background:var(--glass);
+      padding:6px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 0 18px rgba(255,255,255,0.02);
+    }
+    .brand h1{
+      font-size:18px;
+      margin:0;
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+    .nav .links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#3db1ffcc);
+      color:#02101a;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+      box-shadow:0 8px 30px rgba(22,144,255,0.16);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:48px 0 68px;
+    }
+    .hero .lead{
+      max-width:720px;
+    }
+    .kicker{
+      display:inline-block;
+      padding:6px 10px;
+      background:rgba(255,255,255,0.02);
+      color:var(--muted);
+      border-radius:999px;
+      font-weight:600;
+      letter-spacing:0.6px;
+      margin-bottom:18px;
+      font-size:13px;
+    }
+    .title{
+      font-size:40px;
+      line-height:1.03;
+      margin:0 0 16px 0;
+      font-weight:800;
+      color:linear-gradient(90deg,var(--accent),#8abfff);
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:16px;
+      margin-bottom:24px;
+      max-width:62ch;
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    /* Hero card with logo */
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:22px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      text-align:center;
+    }
+    .hero-card img{ max-width:100%; height:auto; display:block; margin:0 auto 12px; max-height:180px; }
+
+    /* Sections */
+    section{
+      padding:44px 0;
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      min-height:130px;
+      box-shadow: 0 10px 28px rgba(1,4,6,0.6);
+    }
+    .card h3{margin:0 0 8px 0; font-size:18px}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* Why us */
+    .features{display:flex; gap:16px; flex-wrap:wrap;}
+    .feature{flex:1; min-width:220px; padding:16px; border-radius:12px; background:rgba(255,255,255,0.015)}
+    .feature h4{margin:0 0 8px 0}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start;}
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    input,textarea,select{
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.03);
+      padding:12px 14px;
+      border-radius:10px;
+      color:#e8f2fb;
+      min-height:44px;
+      font-size:14px;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .muted-plain{color:var(--muted); font-size:13px}
+
+    footer{
+      padding:28px 0 80px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Language toggles / small screens */
+    .lang-switch{display:flex; gap:8px; align-items:center}
+    .lang-btn{background:transparent; border:1px solid rgba(255,255,255,0.03); padding:6px 8px; border-radius:8px; color:var(--muted); font-weight:700; cursor:pointer}
+    .lang-btn.active{border-color:var(--accent); box-shadow:0 8px 30px rgba(22,144,255,0.08); color:var(--accent); background:rgba(22,144,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; text-align:left}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:620px){
+      .nav .links{display:none}
+      .brand h1{font-size:16px}
+      .title{font-size:30px}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted-sm{color:var(--muted); font-size:12px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02); font-weight:700; font-size:12px}
+    a.anchor{color:var(--accent); text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <!-- Place your logo in the same folder and name it logo.png OR edit the src -->
+        <img src="logo.png" alt="Empire Security & Services Logo" id="logo">
+        <div>
+          <h1>EMPIRE <span class="muted-sm">Security & Services</span></h1>
+          <div class="muted-sm">Professional. Reliable. Discreet.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <nav class="links" aria-label="Hauptnavigation">
+          <a href="#home" data-lang="de">Start</a>
+          <a href="#services" data-lang="de">Leistungen</a>
+          <a href="#about" data-lang="de">Über uns</a>
+          <a href="#contact" data-lang="de">Kontakt</a>
+
+          <a href="#home" data-lang="en" style="display:none">Home</a>
+          <a href="#services" data-lang="en" style="display:none">Services</a>
+          <a href="#about" data-lang="en" style="display:none">About</a>
+          <a href="#contact" data-lang="en" style="display:none">Contact</a>
+        </nav>
+
+        <div class="lang-switch" role="tablist" aria-label="Sprachauswahl">
+          <button class="lang-btn active" data-lang-btn="de" aria-pressed="true">DE</button>
+          <button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="home" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="lead">
+        <span class="kicker" data-lang="de">Sicherheit für Unternehmen</span>
+        <span class="kicker" data-lang="en" style="display:none">Security for Businesses</span>
+
+        <h2 class="title" id="hero-heading" data-lang="de">Ihre Sicherheit. Unser Einsatz.</h2>
+        <h2 class="title" data-lang="en" style="display:none">Your Security. Our Commitment.</h2>
+
+        <p class="subtitle" data-lang="de">
+          Empire Security & Services bietet maßgeschneiderte Sicherheitslösungen für Firmen, Events und
+          private Auftraggeber — diskret, professionell und verlässlich.
+        </p>
+        <p class="subtitle" data-lang="en" style="display:none">
+          Empire Security & Services delivers custom security solutions for businesses, events and private clients — discreet, professional and dependable.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn" href="#contact" data-lang="de">Kostenloses Angebot anfordern</a>
+          <a class="btn" href="#contact" data-lang="en" style="display:none">Request a Free Quote</a>
+          <a class="anchor" href="tel:+491234567890" style="color:var(--muted); align-self:center">+49 123 456 7890</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="hero-card-title">
+        <img src="logo.png" alt="Empire Logo">
+        <h3 id="hero-card-title" data-lang="de">24/7 Einsatzbereitschaft</h3>
+        <h3 id="hero-card-title" data-lang="en" style="display:none">24/7 Operational Readiness</h3>
+        <p class="muted" data-lang="de">Uniformierte und zivile Sicherheitskräfte | Objekt- und Veranstaltungsschutz</p>
+        <p class="muted" data-lang="en" style="display:none">Uniformed & plainclothes personnel | Facility & event protection</p>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-heading">
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px">
+        <h2 id="services-heading" style="margin:0" data-lang="de">Unsere Leistungen</h2>
+        <h2 id="services-heading" style="margin:0;display:none" data-lang="en">Our Services</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 data-lang="de">Objektschutz</h3>
+          <h3 data-lang="en" style="display:none">Facility Protection</h3>
+          <p class="muted">Kontrollgänge, Zugangssicherung und technische Überwachungssysteme.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Veranstaltungsschutz</h3>
+          <h3 data-lang="en" style="display:none">Event Security</h3>
+          <p class="muted">Professionelles Sicherheitskonzept für Veranstaltungen jeder Größe.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Personenschutz</h3>
+          <h3 data-lang="en" style="display:none">Personal Protection</h3>
+          <p class="muted">Diskreter Begleitschutz durch geschulte Sicherheitsfachkräfte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="about" aria-labelledby="about-heading">
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px">
+        <h2 id="about-heading" style="margin:0" data-lang="de">Warum Empire Security</h2>
+        <h2 id="about-heading" style="margin:0;display:none" data-lang="en">Why Empire Security</h2>
+      </div>
+
+      <div class="features" role="list">
+        <div class="feature" role="listitem">
+          <h4 data-lang="de">Zertifizierte Fachkräfte</h4>
+          <h4 data-lang="en" style="display:none">Certified Professionals</h4>
+          <p class="muted">Ausgebildet nach aktuellen Standards | Deeskalation & Rechtssicherheit.</p>
+        </div>
+        <div class="feature" role="listitem">
+          <h4 data-lang="de">Modernste Technik</h4>
+          <h4 data-lang="en" style="display:none">State-of-the-art Technology</h4>
+          <p class="muted">Videoüberwachung, Zutrittskontrolle und Alarmmanagement.</p>
+        </div>
+        <div class="feature" role="listitem">
+          <h4 data-lang="de">Individuelle Konzepte</h4>
+          <h4 data-lang="en" style="display:none">Tailored Solutions</h4>
+          <p class="muted">Analyse, Planung und Betreuung — abgestimmt auf Ihre Risiken.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <p class="muted" data-lang="de">
+          Empire Security kombiniert Erfahrung, Diskretion und moderne Technik, um Ihre Werte und Personen effektiv zu schützen.
+        </p>
+        <p class="muted" data-lang="en" style="display:none">
+          Empire Security combines experience, discretion and modern technology to effectively protect your assets and people.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px">
+        <h2 id="contact-heading" style="margin:0" data-lang="de">Kontakt</h2>
+        <h2 id="contact-heading" style="margin:0;display:none" data-lang="en">Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <p class="muted-plain" data-lang="de">
+            Fordern Sie ein individuelles Angebot an oder rufen Sie uns direkt an.
+            <br><strong>Telefon:</strong> <a href="tel:+491234567890">+49 123 456 7890</a>
+            <br><strong>E-Mail:</strong> <a href="mailto:info@empire-security.de">info@empire-security.de</a>
+          </p>
+          <div style="margin-top:18px" class="card">
+            <h3 data-lang="de">Sofortige Einsatzleitung</h3>
+            <h3 data-lang="en" style="display:none">Immediate Operations</h3>
+            <p class="muted">24/7 Bereitschaft — schnelle Reaktionszeiten in Ihrer Region.</p>
+          </div>
+        </div>
+
+        <div>
+          <!-- Simple contact form (no backend) -->
+          <form onsubmit="handleForm(event)">
+            <label class="muted-sm" data-lang="de">Name</label>
+            <label class="muted-sm" data-lang="en" style="display:none">Name</label>
+            <input type="text" id="name" placeholder="" required>
+
+            <label class="muted-sm" data-lang="de">E-Mail</label>
+            <label class="muted-sm" data-lang="en" style="display:none">Email</label>
+            <input type="email" id="email" placeholder="" required>
+
+            <label class="muted-sm" data-lang="de">Nachricht</label>
+            <label class="muted-sm" data-lang="en" style="display:none">Message</label>
+            <textarea id="message" placeholder="" required></textarea>
+
+            <button class="btn" type="submit" data-lang="de">Nachricht senden</button>
+            <button class="btn" type="submit" data-lang="en" style="display:none">Send message</button>
+
+            <p id="form-note" class="muted-sm" style="margin-top:8px">
+              <span data-lang="de">Hinweis: Dieses Formular verwendet mailto als Fallback. Für Produktivbetrieb richten wir gern ein serverseitiges Formular ein.</span>
+              <span data-lang="en" style="display:none">Note: This form falls back to mailto. For production we can set up a server-side endpoint.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+        <div class="pill">Empire Security & Services</div>
+        <div class="muted-sm">|</div>
+        <div class="muted-sm">Impressum · Datenschutz</div>
+      </div>
+      <div class="muted-sm">© <span id="year"></span> Empire Security. Alle Rechte vorbehalten.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Initial year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Language switching
+    const langBtns = document.querySelectorAll('[data-lang-btn]');
+    const allLangEls = document.querySelectorAll('[data-lang]');
+
+    function setLang(lang){
+      // toggle nav active state
+      langBtns.forEach(b=>{
+        b.classList.toggle('active', b.dataset.langBtn === lang);
+        b.setAttribute('aria-pressed', b.dataset.langBtn === lang ? "true" : "false");
+      });
+
+      // show/hide elements with data-lang
+      allLangEls.forEach(el=>{
+        if(el.getAttribute('data-lang') === lang){
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      // update placeholders for inputs (optional)
+      if(lang === 'de'){
+        document.getElementById('name').placeholder = 'Vorname Nachname';
+        document.getElementById('email').placeholder = 'name@beispiel.de';
+        document.getElementById('message').placeholder = 'Ihre Nachricht an uns...';
+      } else {
+        document.getElementById('name').placeholder = 'First Last';
+        document.getElementById('email').placeholder = 'name@example.com';
+        document.getElementById('message').placeholder = 'Your message...';
+      }
+    }
+
+    // bind buttons
+    langBtns.forEach(b=>{
+      b.addEventListener('click', ()=> setLang(b.dataset.langBtn));
+    });
+
+    // set default
+    setLang('de');
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'});
+        }
+      });
+    });
+
+    // Simple contact form handling (mailto fallback)
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Kontaktanfrage von ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message);
+
+      // mailto fallback (opens mail client)
+      window.location.href = `mailto:info@empire-security.de?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
